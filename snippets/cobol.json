@@ -1,0 +1,285 @@
+{
+  "Program skeleton": {
+    "prefix": "program",
+    "body": [
+      "       IDENTIFICATION DIVISION.",
+      "       PROGRAM-ID. ${1:PROGRAM-NAME}.",
+      "",
+      "       ENVIRONMENT DIVISION.",
+      "",
+      "       DATA DIVISION.",
+      "       WORKING-STORAGE SECTION.",
+      "",
+      "       PROCEDURE DIVISION.",
+      "       MAIN-PARA.",
+      "           $0",
+      "           STOP RUN."
+    ],
+    "description": "COBOL program skeleton"
+  },
+  "Identification division": {
+    "prefix": "ident",
+    "body": [
+      "       IDENTIFICATION DIVISION.",
+      "       PROGRAM-ID. ${1:PROGRAM-NAME}."
+    ]
+  },
+  "Environment division": {
+    "prefix": "envdiv",
+    "body": [
+      "       ENVIRONMENT DIVISION.",
+      "       INPUT-OUTPUT SECTION.",
+      "       FILE-CONTROL.",
+      "           $0"
+    ]
+  },
+  "Data division": {
+    "prefix": "datadiv",
+    "body": [
+      "       DATA DIVISION.",
+      "       WORKING-STORAGE SECTION.",
+      "           $0"
+    ]
+  },
+  "Procedure division": {
+    "prefix": "procdiv",
+    "body": [
+      "       PROCEDURE DIVISION.",
+      "       ${1:MAIN-PARA}.",
+      "           $0"
+    ]
+  },
+  "Data item": {
+    "prefix": "01",
+    "body": "       01  ${1:DATA-NAME}  PIC ${2:X(10)}${3: VALUE ${4:SPACES}}.",
+    "description": "Level 01 elementary item"
+  },
+  "Group item": {
+    "prefix": "group",
+    "body": [
+      "       01  ${1:GROUP-NAME}.",
+      "           05  ${2:FIELD-1}  PIC ${3:X(10)}.",
+      "           05  ${4:FIELD-2}  PIC ${5:9(5)}."
+    ]
+  },
+  "Level 88 condition": {
+    "prefix": "88",
+    "body": "           88  ${1:COND-NAME}  VALUE ${2:'Y'}."
+  },
+  "Paragraph": {
+    "prefix": "para",
+    "body": [
+      "       ${1:PARA-NAME}.",
+      "           $0"
+    ]
+  },
+  "Section": {
+    "prefix": "section",
+    "body": [
+      "       ${1:SECTION-NAME} SECTION.",
+      "           $0"
+    ]
+  },
+  "IF": {
+    "prefix": "if",
+    "body": [
+      "           IF ${1:condition}",
+      "               $2",
+      "           END-IF"
+    ]
+  },
+  "IF ELSE": {
+    "prefix": "ifelse",
+    "body": [
+      "           IF ${1:condition}",
+      "               $2",
+      "           ELSE",
+      "               $3",
+      "           END-IF"
+    ]
+  },
+  "EVALUATE": {
+    "prefix": "evaluate",
+    "body": [
+      "           EVALUATE ${1:TRUE}",
+      "               WHEN ${2:condition}",
+      "                   $3",
+      "               WHEN OTHER",
+      "                   $4",
+      "           END-EVALUATE"
+    ]
+  },
+  "PERFORM paragraph": {
+    "prefix": "perform",
+    "body": "           PERFORM ${1:PARA-NAME}"
+  },
+  "PERFORM UNTIL": {
+    "prefix": "performuntil",
+    "body": [
+      "           PERFORM UNTIL ${1:condition}",
+      "               $2",
+      "           END-PERFORM"
+    ]
+  },
+  "PERFORM VARYING": {
+    "prefix": "performvarying",
+    "body": [
+      "           PERFORM VARYING ${1:IDX} FROM ${2:1} BY ${3:1}",
+      "               UNTIL ${4:IDX > N}",
+      "               $5",
+      "           END-PERFORM"
+    ]
+  },
+  "PERFORM n TIMES": {
+    "prefix": "performtimes",
+    "body": [
+      "           PERFORM ${1:N} TIMES",
+      "               $2",
+      "           END-PERFORM"
+    ]
+  },
+  "MOVE": {
+    "prefix": "move",
+    "body": "           MOVE ${1:source} TO ${2:target}"
+  },
+  "COMPUTE": {
+    "prefix": "compute",
+    "body": [
+      "           COMPUTE ${1:result} = ${2:expression}",
+      "               ON SIZE ERROR",
+      "                   $3",
+      "           END-COMPUTE"
+    ]
+  },
+  "ADD": {
+    "prefix": "add",
+    "body": "           ADD ${1:value} TO ${2:target}"
+  },
+  "SUBTRACT": {
+    "prefix": "subtract",
+    "body": "           SUBTRACT ${1:value} FROM ${2:target}"
+  },
+  "MULTIPLY": {
+    "prefix": "multiply",
+    "body": "           MULTIPLY ${1:value} BY ${2:target}"
+  },
+  "DIVIDE": {
+    "prefix": "divide",
+    "body": "           DIVIDE ${1:value} INTO ${2:target}"
+  },
+  "DISPLAY": {
+    "prefix": "display",
+    "body": "           DISPLAY ${1:\"text\"}"
+  },
+  "ACCEPT": {
+    "prefix": "accept",
+    "body": "           ACCEPT ${1:data-name}"
+  },
+  "STRING": {
+    "prefix": "string",
+    "body": [
+      "           STRING ${1:source} DELIMITED BY ${2:SIZE}",
+      "               INTO ${3:target}",
+      "           END-STRING"
+    ]
+  },
+  "UNSTRING": {
+    "prefix": "unstring",
+    "body": [
+      "           UNSTRING ${1:source} DELIMITED BY ${2:SPACE}",
+      "               INTO ${3:target}",
+      "           END-UNSTRING"
+    ]
+  },
+  "INSPECT": {
+    "prefix": "inspect",
+    "body": "           INSPECT ${1:data-name} REPLACING ALL ${2:\"a\"} BY ${3:\"b\"}"
+  },
+  "CALL": {
+    "prefix": "call",
+    "body": [
+      "           CALL ${1:\"PROGRAM\"} USING ${2:BY REFERENCE arg}",
+      "               ON EXCEPTION",
+      "                   $3",
+      "           END-CALL"
+    ]
+  },
+  "COPY": {
+    "prefix": "copy",
+    "body": "       COPY ${1:COPYBOOK}."
+  },
+  "SELECT file": {
+    "prefix": "select",
+    "body": [
+      "           SELECT ${1:FILE-NAME} ASSIGN TO ${2:\"file.dat\"}",
+      "               ORGANIZATION IS ${3|SEQUENTIAL,LINE SEQUENTIAL,INDEXED,RELATIVE|}",
+      "               FILE STATUS IS ${4:WS-FILE-STATUS}."
+    ]
+  },
+  "FD": {
+    "prefix": "fd",
+    "body": [
+      "       FD  ${1:FILE-NAME}.",
+      "       01  ${2:RECORD-NAME}  PIC ${3:X(80)}."
+    ]
+  },
+  "OPEN": {
+    "prefix": "open",
+    "body": "           OPEN ${1|INPUT,OUTPUT,I-O,EXTEND|} ${2:FILE-NAME}"
+  },
+  "READ": {
+    "prefix": "read",
+    "body": [
+      "           READ ${1:FILE-NAME}",
+      "               AT END",
+      "                   $2",
+      "               NOT AT END",
+      "                   $3",
+      "           END-READ"
+    ]
+  },
+  "WRITE": {
+    "prefix": "write",
+    "body": "           WRITE ${1:RECORD-NAME}"
+  },
+  "REWRITE": {
+    "prefix": "rewrite",
+    "body": "           REWRITE ${1:RECORD-NAME}"
+  },
+  "CLOSE": {
+    "prefix": "close",
+    "body": "           CLOSE ${1:FILE-NAME}"
+  },
+  "SEARCH": {
+    "prefix": "search",
+    "body": [
+      "           SEARCH ${1:TABLE-NAME}",
+      "               AT END",
+      "                   $2",
+      "               WHEN ${3:condition}",
+      "                   $4",
+      "           END-SEARCH"
+    ]
+  },
+  "Table (OCCURS)": {
+    "prefix": "occurs",
+    "body": [
+      "       01  ${1:TABLE-NAME}.",
+      "           05  ${2:ENTRY-NAME} OCCURS ${3:10} TIMES",
+      "               INDEXED BY ${4:IDX}",
+      "               PIC ${5:X(10)}."
+    ]
+  },
+  "GOBACK": {
+    "prefix": "goback",
+    "body": "           GOBACK"
+  },
+  "STOP RUN": {
+    "prefix": "stoprun",
+    "body": "           STOP RUN"
+  },
+  "FUNCTION": {
+    "prefix": "function",
+    "body": "FUNCTION ${1|CURRENT-DATE,LENGTH,UPPER-CASE,LOWER-CASE,TRIM,REVERSE,NUMVAL,MOD,MAX,MIN|}(${2})"
+  }
+}
