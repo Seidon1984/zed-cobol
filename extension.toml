@@ -4,7 +4,7 @@ description = "COBOL language server and syntax highlighting"
 version = "0.0.6"
 schema_version = 1
 authors = ["William Walker <w_walker@icloud.com>"]
-repository = "https://github.com/willswire/zed-cobol"
+repository = "https://github.com/Seidon1984/zed-cobol"
 
 snippets = ["./snippets/cobol.json"]
 
@@ -13,7 +13,6 @@ name = "COBOL Language Server"
 language = "COBOL"
 
 [grammars.cobol]
-# Local fork of yutaro-sakamoto/tree-sitter-cobol (kw_* nodes + EXEC SQL).
-# Replace with the URL of your pushed fork before publishing.
-repository = "file:///Users/agutie01/RepoTest/zed-cobol/tree-sitter-cobol"
+# Fork of yutaro-sakamoto/tree-sitter-cobol (kw_* nodes + EXEC SQL).
+repository = "https://github.com/Seidon1984/tree-sitter-cobol"
 commit = "c5f883b9f7aeb099c007b31f38b825bccb04f443"
